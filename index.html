@@ -1,1 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Question for You ❤️</title>
+<style>
+  html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+  body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: #ffe4ec;
+    box-sizing: border-box;
+  }
+  .frame {
+    display: inline-block;
+    border: 5px solid #ff69b4;
+    border-radius: 15px;
+    padding: 20px;
+    background: white;
+  }
+  img {
+    max-width: 300px;
+    max-height: 300px;
+    width: auto;
+    height: auto;
+    transition: all 0.5s ease;
+    filter: drop-shadow(0 5px 10px rgba(255, 105, 180, 0.3));
+    border-radius: 10px;
+  }
+  img:hover {
+    transform: scale(1.05);
+    filter: drop-shadow(0 10px 20px rgba(255, 105, 180, 0.5));
+  }
+  .btn {
+    font-size: 18px;
+    padding: 12px 25px;
+    margin: 15px;
+    cursor: pointer;
+    border: 2px solid #ff69b4;
+    border-radius: 12px;
+    transition: 0.3s;
+    box-shadow: 0 5px 15px rgba(255, 105, 180, 0.3);
+  }
+  .btn:hover {
+    transform: scale(1.15) translateY(-2px);
+    background-color: #fff;
+    box-shadow: 0 10px 25px rgba(255, 105, 180, 0.5);
+    border-color: #ff69b4;
+  }
+  .yes {
+    background: linear-gradient(45deg, #ff69b4, #ff1493);
+    color: white;
+    position: relative;
+    overflow: hidden;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+  }
+  .yes:hover {
+    transform: scale(1.2) rotate(2deg);
+    box-shadow: 0 0 20px #ff69b4, 0 10px 25px rgba(255, 105, 180, 0.6);
+    animation: none;
+  }
+  .yes::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+    transition: 0.5s;
+  }
+  .yes:hover::before {
+    left: 100%;
+  }
+  .no {
+    background-color: #ccc;
+    position: relative;
+  }
+  .no:hover {
+    transform: scale(1.1) rotate(5deg);
+    background-color: #bbb;
+    box-shadow: 0 5px 15px rgba(204, 204, 204, 0.4);
+  }
+  .no::after {
+    content: "ยิงแล้วสักนิดนะ :>";
+    position: absolute;
+    top: -25px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 12px;
+    color: #666;
+    opacity: 0;
+    transition: 0.3s;
+    white-space: nowrap;
+  }
+  .no:hover::after {
+    opacity: 1;
+    top: -30px;
+  }
+  .love {
+    background-color: red;
+    color: white;
+    font-size: 30px !important;
+    padding: 20px 40px;
+  }
+  .message-box {
+    border: 3px dashed #ff69b4;
+    padding: 15px;
+    margin-top: 20px;
+    font-size: 20px;
+    background: #fff0f6;
+  }
+</style>
+</head>
+<body>
 
+<div class="frame" id="mainFrame">
+  <h1 id="question">มึงชอบกูไหม? 😘 (ตอบตรงๆนะ อย่ามาโกหก)</h1>
+  <img id="gif" src="https://media.tenor.com/76BaX0eo304AAAAj/kitty-kitty-heart.gif" alt="cute gif">
+  <div id="btnContainer"></div>
+</div>
+
+<script>
+  const gif = document.getElementById('gif');
+  const question = document.getElementById('question');
+  const btnContainer = document.getElementById('btnContainer');
+  let yesBtnSize = 18;
+  let noCount = 0;
+
+  // แก้ตรงนี้เพื่อเปลี่ยนรูปเมื่อกด no
+  let gifs = ["https://media.tenor.com/76BaX0eo304AAAAj/kitty-kitty-heart.gif",
+    "https://media1.tenor.com/m/TwtXqNlO7FsAAAAd/wow-sparkle-eyes.gif",
+    "https://media1.tenor.com/m/pjBtpAFSnmgAAAAC/peach-goma-peach-and-goma.gif",
+    "https://media.tenor.com/NC9S9-pqbzkAAAAi/lucu-cute-cat.gif",
+    "https://media.tenor.com/eX1d6fukpNQAAAAi/begging-cat-cat.gif",
+    "https://media1.tenor.com/m/sWLPkxMfNIsAAAAd/orange-cat.gif"
+  ]
+
+  function initButtons() {
+    btnContainer.innerHTML = `
+      <button class="btn yes" id="yesBtn">Yes 💕</button>
+      <button class="btn no" id="noBtn">No 😢</button>
+    `;
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+
+    yesBtn.addEventListener('click', () => yesClick(yesBtn));
+    noBtn.addEventListener('click', () => noClick(yesBtn, noBtn));
+  }
+
+  function resetPage() {
+    noCount = 0;
+    yesBtnSize = 18;
+    question.textContent = "มึงชอบกูไหม? 😘 (ตอบซื่อสัตย์กับตัวเองนะ💕)";
+    // แก้ตรงนี้เพื่อเปลี่ยนรูปหน้าแรก
+    gif.src = "https://media.tenor.com/76BaX0eo304AAAAj/kitty-kitty-heart.gif";
+    initButtons();
+  }
+
+  function yesClick(yesBtn) {
+    // แก้ตรงนี้เพื่อเปลี่ยนรูปเมื่อกด yes
+    gif.src = "https://media1.tenor.com/m/uo6y8vuwoZIAAAAC/happy-happy-happy.gif";
+    question.textContent = "โอเค๊ แต่ยังไม่ต้องเปิดตัวนะ 😘";
+    btnContainer.innerHTML = `<button class="btn" id="homeBtn">Home 🏠</button>`;
+    document.getElementById('homeBtn').addEventListener('click', resetPage);
+  }
+
+  function noClick(yesBtn, noBtn) {
+    yesBtnSize += 10;
+    yesBtn.style.fontSize = yesBtnSize + 'px';
+    noCount++;
+    gif.src = gifs[noCount]
+    if (noCount >= 5) {
+      noBtn.remove();
+      yesBtn.textContent = "I ♥️ U";
+      yesBtn.classList.add('love');
+      yesBtn.onclick = () => {
+        // แก้ตรงนี้เพื่อเปลี่ยนรูปเมื่อกด love
+        gif.src = "https://media1.tenor.com/m/qR1sGRNmfqsAAAAC/besito-catlove.gif";
+        question.innerHTML = `<div class="message-box">เย่ๆๆๆๆชอบเหมือนกัน 😘</div>`;
+        btnContainer.innerHTML = `<button class="btn" id="homeBtn">Home 🏠</button>`;
+        document.getElementById('homeBtn').addEventListener('click', resetPage);
+      };
+    }
+  }
+
+  resetPage();
+</script>
+
+</body>
+</html>
